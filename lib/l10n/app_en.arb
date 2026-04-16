@@ -1,10 +1,11 @@
 {
   "@@locale": "en",
-  "appTitle": "Temple Visitors",
+  "appTitle": "Prema Bhakti",
   "templeName": "परमहंस प्रेमा भक्ति धाम",
   "templeNameLatin": "Paramhans Prema Bhakti Dham",
   "homeVisitorSearch": "Visitor search",
   "homeDailyReport": "Daily report",
+  "homeBackupData": "Backup & restore",
   "searchHint": "Search by name, place, or mobile",
   "addNewVisitor": "Add new visitor",
   "visitorDetail": "Visitor details",
@@ -15,10 +16,10 @@
   "placeLabel": "Place",
   "mobileLabel": "Mobile number",
   "optional": "optional",
-  "adultMales": "Adult males",
-  "adultFemales": "Adult females",
-  "childBoys": "Children (boys)",
-  "childGirls": "Children (girls)",
+  "adultMales": "Male (optional)",
+  "adultFemales": "Female (optional)",
+  "otherCountLabel": "Other (count)",
+  "visitDescriptionLabel": "Description",
   "save": "Save",
   "cancel": "Cancel",
   "registerVisitor": "Register visitor",
@@ -30,6 +31,7 @@
   "visitTime": "Time",
   "errorNameRequired": "Name is required",
   "errorPlaceRequired": "Place is required",
+  "errorInvalidMobile": "Enter a valid Indian mobile (10 digits, or 11 if recognition added an extra digit, or 12 starting with 91), or leave blank",
   "languageEnglish": "English",
   "languageHindi": "हिंदी",
   "language": "Language",
@@ -41,5 +43,38 @@
   "deleteVisitor": "Delete visitor",
   "deleteVisitorConfirm": "Delete this visitor and all their visit entries? This cannot be undone.",
   "delete": "Delete",
-  "visitorDeleted": "Visitor deleted"
+  "visitorDeleted": "Visitor deleted",
+  "speakToFill": "Speak to fill",
+  "listening": "Listening…",
+  "stopListening": "Stop",
+  "speakCardTitle": "Speak to fill",
+  "voiceOfflineNotice": "Voice uses your microphone. Counts are parsed on your device (Hindi/English keywords).",
+  "voiceGeminiNotice": "Optional: with a Gemini API key, text is also sent online for smarter parsing.",
+  "geminiMissingKey": "Optional: add GEMINI_API_KEY for online parsing — offline rules still work without it.",
+  "geminiError": "Could not parse speech: {error}",
+  "@geminiError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "voiceOnlineNotice": "Voice uses your microphone. Offline parsing runs on device; with GEMINI_API_KEY, text is also sent to Google Gemini.",
+  "dataBackupTitle": "Backup & restore",
+  "exportBackup": "Export database backup",
+  "restoreBackup": "Restore from backup file",
+  "restoreConfirmTitle": "Replace all data?",
+  "restoreConfirmBody": "This will replace all visitors and visits on this device with the backup file. Continue?",
+  "backupNotAvailableWeb": "Backup and restore are available on Android, iOS, and desktop — not in the web browser.",
+  "backupExportError": "Export failed: {error}",
+  "@backupExportError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "backupRestoreError": "Restore failed: {error}",
+  "@backupRestoreError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "backupRestoreSuccess": "Database restored. Restart the app if the list looks outdated."
 }

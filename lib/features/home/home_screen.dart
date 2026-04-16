@@ -125,6 +125,12 @@ class HomeScreen extends StatelessWidget {
                     icon: const Icon(Icons.analytics_outlined),
                     label: Text(l10n.homeDailyReport),
                   ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => context.go('/settings/backup'),
+                    icon: const Icon(Icons.backup_outlined),
+                    label: Text(l10n.homeBackupData),
+                  ),
                 ],
               ),
             ),

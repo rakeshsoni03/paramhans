@@ -6,6 +6,7 @@ import '../features/detail/visitor_detail_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/register/register_screen.dart';
 import '../features/report/report_screen.dart';
+import '../features/settings/data_backup_screen.dart';
 import '../features/search/search_screen.dart';
 import '../features/visit/visit_entry_screen.dart';
 
@@ -56,6 +57,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         path: '/report',
         name: 'report',
         builder: (context, state) => const ReportScreen(),
+      ),
+      GoRoute(
+        path: '/settings/backup',
+        name: 'backup',
+        builder: (context, state) => const DataBackupScreen(),
       ),
     ],
   );

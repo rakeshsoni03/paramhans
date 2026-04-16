@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Temple Visitors';
+  String get appTitle => 'Prema Bhakti';
 
   @override
   String get templeName => 'परमहंस प्रेमा भक्ति धाम';
@@ -22,6 +22,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeDailyReport => 'Daily report';
+
+  @override
+  String get homeBackupData => 'Backup & restore';
 
   @override
   String get searchHint => 'Search by name, place, or mobile';
@@ -54,16 +57,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get optional => 'optional';
 
   @override
-  String get adultMales => 'Adult males';
+  String get adultMales => 'Male (optional)';
 
   @override
-  String get adultFemales => 'Adult females';
+  String get adultFemales => 'Female (optional)';
 
   @override
-  String get childBoys => 'Children (boys)';
+  String get otherCountLabel => 'Other (count)';
 
   @override
-  String get childGirls => 'Children (girls)';
+  String get visitDescriptionLabel => 'Description';
 
   @override
   String get save => 'Save';
@@ -97,6 +100,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorPlaceRequired => 'Place is required';
+
+  @override
+  String get errorInvalidMobile =>
+      'Enter a valid Indian mobile (10 digits, or 11 if recognition added an extra digit, or 12 starting with 91), or leave blank';
 
   @override
   String get languageEnglish => 'English';
@@ -135,4 +142,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitorDeleted => 'Visitor deleted';
+
+  @override
+  String get speakToFill => 'Speak to fill';
+
+  @override
+  String get listening => 'Listening…';
+
+  @override
+  String get stopListening => 'Stop';
+
+  @override
+  String get speakCardTitle => 'Speak to fill';
+
+  @override
+  String get voiceOfflineNotice =>
+      'Voice uses your microphone. Counts are parsed on your device (Hindi/English keywords).';
+
+  @override
+  String get voiceGeminiNotice =>
+      'Optional: with a Gemini API key, text is also sent online for smarter parsing.';
+
+  @override
+  String get geminiMissingKey =>
+      'Optional: add GEMINI_API_KEY for online parsing — offline rules still work without it.';
+
+  @override
+  String geminiError(Object error) {
+    return 'Could not parse speech: $error';
+  }
+
+  @override
+  String get voiceOnlineNotice =>
+      'Voice uses your microphone. Offline parsing runs on device; with GEMINI_API_KEY, text is also sent to Google Gemini.';
+
+  @override
+  String get dataBackupTitle => 'Backup & restore';
+
+  @override
+  String get exportBackup => 'Export database backup';
+
+  @override
+  String get restoreBackup => 'Restore from backup file';
+
+  @override
+  String get restoreConfirmTitle => 'Replace all data?';
+
+  @override
+  String get restoreConfirmBody =>
+      'This will replace all visitors and visits on this device with the backup file. Continue?';
+
+  @override
+  String get backupNotAvailableWeb =>
+      'Backup and restore are available on Android, iOS, and desktop — not in the web browser.';
+
+  @override
+  String backupExportError(Object error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String backupRestoreError(Object error) {
+    return 'Restore failed: $error';
+  }
+
+  @override
+  String get backupRestoreSuccess =>
+      'Database restored. Restart the app if the list looks outdated.';
 }

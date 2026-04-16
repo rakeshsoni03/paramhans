@@ -9,7 +9,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'मंदिर आगंतुक';
+  String get appTitle => 'Prema Bhakti';
 
   @override
   String get templeName => 'परमहंस प्रेमा भक्ति धाम';
@@ -22,6 +22,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeDailyReport => 'दैनिक रिपोर्ट';
+
+  @override
+  String get homeBackupData => 'बैकअप और पुनर्स्थापना';
 
   @override
   String get searchHint => 'नाम, स्थान या मोबाइल से खोजें';
@@ -54,16 +57,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get optional => 'वैकल्पिक';
 
   @override
-  String get adultMales => 'पुरुष (वयस्क)';
+  String get adultMales => 'पुरुष (वैकल्पिक)';
 
   @override
-  String get adultFemales => 'महिला (वयस्क)';
+  String get adultFemales => 'महिला (वैकल्पिक)';
 
   @override
-  String get childBoys => 'बच्चे (लड़के)';
+  String get otherCountLabel => 'अन्य (संख्या)';
 
   @override
-  String get childGirls => 'बच्चे (लड़कियाँ)';
+  String get visitDescriptionLabel => 'विवरण';
 
   @override
   String get save => 'सहेजें';
@@ -97,6 +100,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get errorPlaceRequired => 'स्थान आवश्यक है';
+
+  @override
+  String get errorInvalidMobile =>
+      'मान्य भारतीय मोबाइल दर्ज करें (10 अंक, या ASR के लिए 11, या 91 से शुरू 12), या खाली छोड़ें';
 
   @override
   String get languageEnglish => 'English';
@@ -135,4 +142,71 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get visitorDeleted => 'आगंतुक हटा दिया गया';
+
+  @override
+  String get speakToFill => 'बोलकर भरें';
+
+  @override
+  String get listening => 'सुन रहा है…';
+
+  @override
+  String get stopListening => 'रोकें';
+
+  @override
+  String get speakCardTitle => 'बोलकर भरें';
+
+  @override
+  String get voiceOfflineNotice =>
+      'आवाज़ माइक्रोफ़ोन से आती है। संख्या आपके फ़ोन पर समझी जाती है (हिंदी/अंग्रेज़ी)।';
+
+  @override
+  String get voiceGeminiNotice =>
+      'वैकल्पिक: Gemini कुंजी होने पर पाठ ऑनलाइन भी भेजा जा सकता है।';
+
+  @override
+  String get geminiMissingKey =>
+      'वैकल्पिक: बेहतर ऑनलाइन समझ के लिए GEMINI_API_KEY — बिना कुंजी भी ऑफ़लाइन नियम काम करते हैं।';
+
+  @override
+  String geminiError(Object error) {
+    return 'वाक्य समझ नहीं आया: $error';
+  }
+
+  @override
+  String get voiceOnlineNotice =>
+      'आवाज़ माइक्रोफ़ोन से। डिवाइस पर पार्स होता है; GEMINI_API_KEY होने पर Gemini को भी पाठ जाता है।';
+
+  @override
+  String get dataBackupTitle => 'बैकअप और पुनर्स्थापना';
+
+  @override
+  String get exportBackup => 'डेटाबेस बैकअप निर्यात करें';
+
+  @override
+  String get restoreBackup => 'बैकअप फ़ाइल से पुनर्स्थापित करें';
+
+  @override
+  String get restoreConfirmTitle => 'सभी डेटा बदलें?';
+
+  @override
+  String get restoreConfirmBody =>
+      'यह इस डिवाइस के सभी आगंतुक और भेंट को बैकअप फ़ाइल से बदल देगा। जारी रखें?';
+
+  @override
+  String get backupNotAvailableWeb =>
+      'बैकअप और पुनर्स्थापना Android, iOS और डेस्कटॉप पर उपलब्ध है — वेब ब्राउज़र में नहीं।';
+
+  @override
+  String backupExportError(Object error) {
+    return 'निर्यात विफल: $error';
+  }
+
+  @override
+  String backupRestoreError(Object error) {
+    return 'पुनर्स्थापना विफल: $error';
+  }
+
+  @override
+  String get backupRestoreSuccess =>
+      'डेटाबेस पुनर्स्थापित। सूची पुरानी लगे तो ऐप फिर से खोलें।';
 }

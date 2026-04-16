@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Temple Visitors'**
+  /// **'Prema Bhakti'**
   String get appTitle;
 
   /// No description provided for @templeName.
@@ -127,6 +127,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily report'**
   String get homeDailyReport;
+
+  /// No description provided for @homeBackupData.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get homeBackupData;
 
   /// No description provided for @searchHint.
   ///
@@ -191,26 +197,26 @@ abstract class AppLocalizations {
   /// No description provided for @adultMales.
   ///
   /// In en, this message translates to:
-  /// **'Adult males'**
+  /// **'Male (optional)'**
   String get adultMales;
 
   /// No description provided for @adultFemales.
   ///
   /// In en, this message translates to:
-  /// **'Adult females'**
+  /// **'Female (optional)'**
   String get adultFemales;
 
-  /// No description provided for @childBoys.
+  /// No description provided for @otherCountLabel.
   ///
   /// In en, this message translates to:
-  /// **'Children (boys)'**
-  String get childBoys;
+  /// **'Other (count)'**
+  String get otherCountLabel;
 
-  /// No description provided for @childGirls.
+  /// No description provided for @visitDescriptionLabel.
   ///
   /// In en, this message translates to:
-  /// **'Children (girls)'**
-  String get childGirls;
+  /// **'Description'**
+  String get visitDescriptionLabel;
 
   /// No description provided for @save.
   ///
@@ -277,6 +283,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place is required'**
   String get errorPlaceRequired;
+
+  /// No description provided for @errorInvalidMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Indian mobile (10 digits, or 11 if recognition added an extra digit, or 12 starting with 91), or leave blank'**
+  String get errorInvalidMobile;
 
   /// No description provided for @languageEnglish.
   ///
@@ -349,6 +361,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visitor deleted'**
   String get visitorDeleted;
+
+  /// No description provided for @speakToFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak to fill'**
+  String get speakToFill;
+
+  /// No description provided for @listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get listening;
+
+  /// No description provided for @stopListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopListening;
+
+  /// No description provided for @speakCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak to fill'**
+  String get speakCardTitle;
+
+  /// No description provided for @voiceOfflineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice uses your microphone. Counts are parsed on your device (Hindi/English keywords).'**
+  String get voiceOfflineNotice;
+
+  /// No description provided for @voiceGeminiNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: with a Gemini API key, text is also sent online for smarter parsing.'**
+  String get voiceGeminiNotice;
+
+  /// No description provided for @geminiMissingKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: add GEMINI_API_KEY for online parsing — offline rules still work without it.'**
+  String get geminiMissingKey;
+
+  /// No description provided for @geminiError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not parse speech: {error}'**
+  String geminiError(Object error);
+
+  /// No description provided for @voiceOnlineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice uses your microphone. Offline parsing runs on device; with GEMINI_API_KEY, text is also sent to Google Gemini.'**
+  String get voiceOnlineNotice;
+
+  /// No description provided for @dataBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & restore'**
+  String get dataBackupTitle;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export database backup'**
+  String get exportBackup;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup file'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will replace all visitors and visits on this device with the backup file. Continue?'**
+  String get restoreConfirmBody;
+
+  /// No description provided for @backupNotAvailableWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and restore are available on Android, iOS, and desktop — not in the web browser.'**
+  String get backupNotAvailableWeb;
+
+  /// No description provided for @backupExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String backupExportError(Object error);
+
+  /// No description provided for @backupRestoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore failed: {error}'**
+  String backupRestoreError(Object error);
+
+  /// No description provided for @backupRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Database restored. Restart the app if the list looks outdated.'**
+  String get backupRestoreSuccess;
 }
 
 class _AppLocalizationsDelegate

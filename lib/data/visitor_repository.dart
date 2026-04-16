@@ -14,7 +14,7 @@ class VisitorRepository {
     final path = await resolvedDatabasePath();
     _db = await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE visitors (
@@ -32,8 +32,8 @@ class VisitorRepository {
             recorded_at TEXT NOT NULL,
             adult_males INTEGER NOT NULL DEFAULT 0,
             adult_females INTEGER NOT NULL DEFAULT 0,
-            child_boys INTEGER NOT NULL DEFAULT 0,
-            child_girls INTEGER NOT NULL DEFAULT 0,
+            other_count INTEGER NOT NULL DEFAULT 0,
+            description TEXT,
             FOREIGN KEY (visitor_id) REFERENCES visitors (id)
           );
         ''');
@@ -44,8 +44,55 @@ class VisitorRepository {
           'CREATE INDEX idx_visits_visitor ON visits (visitor_id);',
         );
       },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute('''
+            CREATE TABLE visits_new (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              visitor_id INTEGER NOT NULL,
+              recorded_at TEXT NOT NULL,
+              adult_males INTEGER NOT NULL DEFAULT 0,
+              adult_females INTEGER NOT NULL DEFAULT 0,
+              other_count INTEGER NOT NULL DEFAULT 0,
+              description TEXT,
+              FOREIGN KEY (visitor_id) REFERENCES visitors (id)
+            );
+          ''');
+          await db.execute('''
+            INSERT INTO visits_new (
+              id, visitor_id, recorded_at, adult_males, adult_females,
+              other_count, description
+            )
+            SELECT
+              id,
+              visitor_id,
+              recorded_at,
+              adult_males,
+              adult_females,
+              (COALESCE(child_boys, 0) + COALESCE(child_girls, 0)),
+              NULL
+            FROM visits;
+          ''');
+          await db.execute('DROP TABLE visits;');
+          await db.execute('ALTER TABLE visits_new RENAME TO visits;');
+          await db.execute(
+            'CREATE INDEX idx_visits_recorded_at ON visits (recorded_at);',
+          );
+          await db.execute(
+            'CREATE INDEX idx_visits_visitor ON visits (visitor_id);',
+          );
+        }
+      },
     );
     return _db!;
+  }
+
+  /// Close the DB handle (e.g. before file copy for backup/restore).
+  Future<void> closeDb() async {
+    if (_db != null) {
+      await _db!.close();
+      _db = null;
+    }
   }
 
   static String _likePattern(String raw) {
@@ -91,8 +138,8 @@ class VisitorRepository {
     String? mobile,
     required int adultMales,
     required int adultFemales,
-    required int childBoys,
-    required int childGirls,
+    required int otherCount,
+    String? description,
   }) async {
     final db = await database;
     final now = DateTime.now().toUtc();
@@ -109,8 +156,10 @@ class VisitorRepository {
       'recorded_at': now.toIso8601String(),
       'adult_males': adultMales,
       'adult_females': adultFemales,
-      'child_boys': childBoys,
-      'child_girls': childGirls,
+      'other_count': otherCount,
+      'description': (description != null && description.trim().isNotEmpty)
+          ? description.trim()
+          : null,
     });
     return id;
   }
@@ -119,8 +168,8 @@ class VisitorRepository {
     required int visitorId,
     required int adultMales,
     required int adultFemales,
-    required int childBoys,
-    required int childGirls,
+    required int otherCount,
+    String? description,
   }) async {
     final db = await database;
     final now = DateTime.now().toUtc();
@@ -129,12 +178,24 @@ class VisitorRepository {
       'recorded_at': now.toIso8601String(),
       'adult_males': adultMales,
       'adult_females': adultFemales,
-      'child_boys': childBoys,
-      'child_girls': childGirls,
+      'other_count': otherCount,
+      'description': (description != null && description.trim().isNotEmpty)
+          ? description.trim()
+          : null,
     });
     await db.rawUpdate(
       'UPDATE visitors SET total_visit_count = total_visit_count + 1 WHERE id = ?',
       [visitorId],
+    );
+  }
+
+  /// One extra person counted under [otherCount] (quick tap).
+  Future<void> incrementQuickVisit(int visitorId) async {
+    await logVisit(
+      visitorId: visitorId,
+      adultMales: 0,
+      adultFemales: 0,
+      otherCount: 1,
     );
   }
 
@@ -145,17 +206,13 @@ class VisitorRepository {
     await db.delete('visitors', where: 'id = ?', whereArgs: [visitorId]);
   }
 
-  /// Plan: insert visit with adultMales=1, rest 0; increment counter.
-  Future<void> incrementQuickVisit(int visitorId) async {
-    await logVisit(
-      visitorId: visitorId,
-      adultMales: 1,
-      adultFemales: 0,
-      childBoys: 0,
-      childGirls: 0,
-    );
+  @visibleForTesting
+  Future<void> closeForTest() async {
+    await closeDb();
   }
+}
 
+extension VisitorRepositoryReport on VisitorRepository {
   (DateTime start, DateTime end) _dayBoundsLocal(DateTime day) {
     final d = DateTime(day.year, day.month, day.day);
     final start = d;
@@ -201,14 +258,6 @@ class VisitorRepository {
       visitEntryCount: list.length,
       visits: list,
     );
-  }
-
-  @visibleForTesting
-  Future<void> closeForTest() async {
-    if (_db != null) {
-      await _db!.close();
-      _db = null;
-    }
   }
 }
 

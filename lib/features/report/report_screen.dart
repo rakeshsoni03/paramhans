@@ -184,8 +184,12 @@ class _ReportBody extends StatelessWidget {
                               children: [
                                 _Chip('${l10n.adultMales}: ${v.adultMales}'),
                                 _Chip('${l10n.adultFemales}: ${v.adultFemales}'),
-                                _Chip('${l10n.childBoys}: ${v.childBoys}'),
-                                _Chip('${l10n.childGirls}: ${v.childGirls}'),
+                                _Chip('${l10n.otherCountLabel}: ${v.otherCount}'),
+                                if (v.description != null &&
+                                    v.description!.trim().isNotEmpty)
+                                  _Chip(
+                                    '${l10n.visitDescriptionLabel}: ${v.description}',
+                                  ),
                                 _Chip('${l10n.peopleThisVisit}: ${v.headcount}'),
                               ],
                             ),

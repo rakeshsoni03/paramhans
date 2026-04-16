@@ -31,8 +31,8 @@ class Visit {
     required this.recordedAt,
     required this.adultMales,
     required this.adultFemales,
-    required this.childBoys,
-    required this.childGirls,
+    required this.otherCount,
+    this.description,
   });
 
   final int id;
@@ -40,10 +40,12 @@ class Visit {
   final DateTime recordedAt;
   final int adultMales;
   final int adultFemales;
-  final int childBoys;
-  final int childGirls;
+  /// Additional people not split into male/female (e.g. "plus N").
+  final int otherCount;
+  final String? description;
 
-  int get headcount => adultMales + adultFemales + childBoys + childGirls;
+  /// Sum of optional counts for this visit row (primary visitor name is stored separately).
+  int get headcount => adultMales + adultFemales + otherCount;
 
   factory Visit.fromMap(Map<String, Object?> map) {
     return Visit(
@@ -52,8 +54,8 @@ class Visit {
       recordedAt: DateTime.parse(map['recorded_at']! as String),
       adultMales: map['adult_males']! as int,
       adultFemales: map['adult_females']! as int,
-      childBoys: map['child_boys']! as int,
-      childGirls: map['child_girls']! as int,
+      otherCount: map['other_count']! as int,
+      description: map['description'] as String?,
     );
   }
 }

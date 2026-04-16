@@ -1,10 +1,11 @@
 {
   "@@locale": "hi",
-  "appTitle": "मंदिर आगंतुक",
+  "appTitle": "Prema Bhakti",
   "templeName": "परमहंस प्रेमा भक्ति धाम",
   "templeNameLatin": "Paramhans Prema Bhakti Dham",
   "homeVisitorSearch": "आगंतुक खोजें",
   "homeDailyReport": "दैनिक रिपोर्ट",
+  "homeBackupData": "बैकअप और पुनर्स्थापना",
   "searchHint": "नाम, स्थान या मोबाइल से खोजें",
   "addNewVisitor": "नया आगंतुक जोड़ें",
   "visitorDetail": "आगंतुक विवरण",
@@ -15,10 +16,10 @@
   "placeLabel": "स्थान",
   "mobileLabel": "मोबाइल नंबर",
   "optional": "वैकल्पिक",
-  "adultMales": "पुरुष (वयस्क)",
-  "adultFemales": "महिला (वयस्क)",
-  "childBoys": "बच्चे (लड़के)",
-  "childGirls": "बच्चे (लड़कियाँ)",
+  "adultMales": "पुरुष (वैकल्पिक)",
+  "adultFemales": "महिला (वैकल्पिक)",
+  "otherCountLabel": "अन्य (संख्या)",
+  "visitDescriptionLabel": "विवरण",
   "save": "सहेजें",
   "cancel": "रद्द करें",
   "registerVisitor": "आगंतुक पंजीकरण",
@@ -30,6 +31,7 @@
   "visitTime": "समय",
   "errorNameRequired": "नाम आवश्यक है",
   "errorPlaceRequired": "स्थान आवश्यक है",
+  "errorInvalidMobile": "मान्य भारतीय मोबाइल दर्ज करें (10 अंक, या ASR के लिए 11, या 91 से शुरू 12), या खाली छोड़ें",
   "languageEnglish": "English",
   "languageHindi": "हिंदी",
   "language": "भाषा",
@@ -41,5 +43,38 @@
   "deleteVisitor": "आगंतुक हटाएँ",
   "deleteVisitorConfirm": "इस आगंतुक और उनकी सभी भेंट प्रविष्टियाँ हटाएँ? यह पूर्ववत नहीं किया जा सकता।",
   "delete": "हटाएँ",
-  "visitorDeleted": "आगंतुक हटा दिया गया"
+  "visitorDeleted": "आगंतुक हटा दिया गया",
+  "speakToFill": "बोलकर भरें",
+  "listening": "सुन रहा है…",
+  "stopListening": "रोकें",
+  "speakCardTitle": "बोलकर भरें",
+  "voiceOfflineNotice": "आवाज़ माइक्रोफ़ोन से आती है। संख्या आपके फ़ोन पर समझी जाती है (हिंदी/अंग्रेज़ी)।",
+  "voiceGeminiNotice": "वैकल्पिक: Gemini कुंजी होने पर पाठ ऑनलाइन भी भेजा जा सकता है।",
+  "geminiMissingKey": "वैकल्पिक: बेहतर ऑनलाइन समझ के लिए GEMINI_API_KEY — बिना कुंजी भी ऑफ़लाइन नियम काम करते हैं।",
+  "geminiError": "वाक्य समझ नहीं आया: {error}",
+  "@geminiError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "voiceOnlineNotice": "आवाज़ माइक्रोफ़ोन से। डिवाइस पर पार्स होता है; GEMINI_API_KEY होने पर Gemini को भी पाठ जाता है।",
+  "dataBackupTitle": "बैकअप और पुनर्स्थापना",
+  "exportBackup": "डेटाबेस बैकअप निर्यात करें",
+  "restoreBackup": "बैकअप फ़ाइल से पुनर्स्थापित करें",
+  "restoreConfirmTitle": "सभी डेटा बदलें?",
+  "restoreConfirmBody": "यह इस डिवाइस के सभी आगंतुक और भेंट को बैकअप फ़ाइल से बदल देगा। जारी रखें?",
+  "backupNotAvailableWeb": "बैकअप और पुनर्स्थापना Android, iOS और डेस्कटॉप पर उपलब्ध है — वेब ब्राउज़र में नहीं।",
+  "backupExportError": "निर्यात विफल: {error}",
+  "@backupExportError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "backupRestoreError": "पुनर्स्थापना विफल: {error}",
+  "@backupRestoreError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "backupRestoreSuccess": "डेटाबेस पुनर्स्थापित। सूची पुरानी लगे तो ऐप फिर से खोलें।"
 }

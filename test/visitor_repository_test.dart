@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:temple_visitor_app/data/visitor_repository.dart';
 
@@ -25,8 +24,8 @@ void main() {
       mobile: '999',
       adultMales: 1,
       adultFemales: 1,
-      childBoys: 0,
-      childGirls: 0,
+      otherCount: 0,
+      description: null,
     );
     expect(id, greaterThan(0));
 
@@ -48,8 +47,7 @@ void main() {
       mobile: '12345',
       adultMales: 2,
       adultFemales: 0,
-      childBoys: 0,
-      childGirls: 0,
+      otherCount: 0,
     );
 
     final byName = await repo.searchVisitors('Kris');
@@ -73,15 +71,13 @@ void main() {
       mobile: null,
       adultMales: 1,
       adultFemales: 1,
-      childBoys: 1,
-      childGirls: 1,
+      otherCount: 2,
     );
     await repo.logVisit(
       visitorId: id,
       adultMales: 0,
       adultFemales: 0,
-      childBoys: 0,
-      childGirls: 1,
+      otherCount: 1,
     );
 
     final today = DateTime.now();
